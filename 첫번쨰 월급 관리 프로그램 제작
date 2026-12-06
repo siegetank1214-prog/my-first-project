@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>나의 월급 관리 도구</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f5f8;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 420px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+    }
+
+    input {
+      width: 90%;
+      padding: 12px;
+      margin: 8px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+
+    button {
+      padding: 12px 25px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>💰 나의 월급 관리</h2>
+
+    <p>월급을 입력하세요</p>
+    <input type="number" id="salary" placeholder="월급 (원)">
+
+    <p>월 고정 지출을 입력하세요</p>
+    <input type="number" id="expense" placeholder="고정 지출 (원)">
+
+    <br><br>
+    <button onclick="calculate()">계산하기</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function calculate() {
+      const salary = Number(document.getElementById("salary").value);
+      const expense = Number(document.getElementById("expense").value);
+
+      if (salary <= 0 || expense < 0) {
+        document.getElementById("result").innerText =
+          "금액을 올바르게 입력해 주세요.";
+        return;
+      }
+
+      const remaining = salary - expense;
+
+      document.getElementById("result").innerText =
+        "남은 금액: " + remaining.toLocaleString("ko-KR") + "원";
+    }
+  </script>
+
+</body>
+</html>
